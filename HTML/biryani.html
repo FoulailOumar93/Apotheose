@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biryani (2013) - CinéDélices</title>
+    <link rel="stylesheet" href="../CSS/styles.css" />
+    <link
+      rel="icon"
+      href="../IMG/cine-delices-favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"
+          ><img
+            src="../IMG/cine-delices-transparent.png"
+            alt="CinéDélices Logo"
+        /></a>
+      </div>
+      <h1>CinéDélices</h1>
+      <button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mainnav"
+        aria-label="Ouvrir le menu"
+      >
+        ☰
+      </button>
+      <nav id="mainnav">
+        <a href="index.html">Accueil</a><a href="#">Recettes</a
+        ><a href="#">Catégories</a><a href="#">Contact</a>
+      </nav>
+      <button>Connexion</button>
+    </header>
+
+    <main
+      class="plat-page"
+      style="max-width: 1000px; margin: 30px auto; padding: 0 16px"
+    >
+      <h2>Biryani 🍛</h2>
+      <img
+        src="../IMG/biryani.jpg"
+        alt="Biryani inspiré de Biriyani (2013)"
+        class="plat-img"
+        style="
+          width: 100%;
+          max-width: 800px;
+          border-radius: 10px;
+          display: block;
+          margin: 16px auto;
+        "
+      />
+
+      <ul class="meta">
+        <li>
+          <strong>Œuvre :</strong> <em>Biriyani</em> (film Tamil, Venkat Prabhu)
+        </li>
+        <li><strong>Année :</strong> 2013</li>
+        <li><strong>Acteurs :</strong> Karthi, Hansika Motwani</li>
+        <li>
+          <strong>Contexte :</strong> La quête nocturne d’un bon biryani
+          déclenche l’intrigue.
+        </li>
+        <li>
+          <strong>Scène culte :</strong> Le « craving » de biryani qui met tout
+          le scénario en marche.
+        </li>
+      </ul>
+
+      <h3>Histoire & dérivés</h3>
+      <p>
+        Issu de la tradition perse (lié à <em>birian</em>, « riz frit »),
+        popularisé par les Moghols. Cuit en couches au <em>dum</em>. Variantes :
+        <strong>Hyderabadi</strong>, <strong>Lucknowi/Awadhi</strong>,
+        <strong>Tamil Nadu</strong>, <strong>Kozhi</strong> (poulet).
+      </p>
+
+      <h3>Recette simplifiée</h3>
+      <ul>
+        <li>Riz basmati (précuit ~70%)</li>
+        <li>Viande marinée au yaourt + épices</li>
+        <li>Épices : garam masala, cumin, coriandre, curcuma</li>
+        <li>Oignons frits, coriandre, menthe</li>
+        <li>Ghee</li>
+      </ul>
+
+      <nav class="nav-recettes">
+        <a href="ramen.html" class="prev">← Ramen Ichiraku</a>
+        <a href="tarte.html" class="next">Tarte aux cerises →</a>
+      </nav>
+      <a href="index.html" class="btn-retour">🏠 Retour à l’accueil</a>
+    </main>
+
+    <footer><p>© 2025 CinéDélices - Tous droits réservés</p></footer>
+    <script>
+      const btn = document.querySelector(".menu-toggle");
+      const nav = document.getElementById("mainnav");
+      btn?.addEventListener("click", () => {
+        const o = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", o ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramen Ichiraku - CinéDélices</title>
+    <link rel="stylesheet" href="../CSS/styles.css" />
+    <link
+      rel="icon"
+      href="../IMG/cine-delices-favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"
+          ><img
+            src="../IMG/cine-delices-transparent.png"
+            alt="CinéDélices Logo"
+        /></a>
+      </div>
+      <h1>CinéDélices</h1>
+      <button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mainnav"
+        aria-label="Ouvrir le menu"
+      >
+        ☰
+      </button>
+      <nav id="mainnav">
+        <a href="index.html">Accueil</a><a href="#">Recettes</a
+        ><a href="#">Catégories</a><a href="#">Contact</a>
+      </nav>
+      <button>Connexion</button>
+    </header>
+
+    <main
+      class="plat-page"
+      style="max-width: 1000px; margin: 30px auto; padding: 0 16px"
+    >
+      <h2>Ramen Ichiraku 🍜</h2>
+      <img
+        src="../IMG/ramen.jpg"
+        alt="Ramen Ichiraku"
+        class="plat-img"
+        style="
+          width: 100%;
+          max-width: 800px;
+          border-radius: 10px;
+          display: block;
+          margin: 16px auto;
+        "
+      />
+
+      <ul class="meta">
+        <li><strong>Œuvre :</strong> Naruto (anime)</li>
+        <li><strong>Année :</strong> 2002</li>
+        <li>
+          <strong>Contexte :</strong> Le repaire favori de Naruto après les
+          missions : l’échoppe Ichiraku.
+        </li>
+        <li>
+          <strong>Scène culte :</strong> Naruto et ses amis y célèbrent souvent
+          leurs victoires autour d’un bol fumant.
+        </li>
+      </ul>
+
+      <h3>Histoire & dérivés</h3>
+      <p>
+        Les ramen viennent d’influences chinoises (<em>lamian</em>) arrivées au
+        Japon au XIXe siècle. Après 1945, ils explosent en popularité. Styles
+        majeurs : <strong>shoyu</strong> (soja),
+        <strong>miso</strong> (Hokkaido), <strong>tonkotsu</strong> (Kyushu),
+        <strong>shio</strong> (sel).
+      </p>
+
+      <h3>Recette simplifiée</h3>
+      <ul>
+        <li>Bouillon (miso/shoyu/tonkotsu)</li>
+        <li>Nouilles ramen</li>
+        <li>Chashu (porc braisé)</li>
+        <li>Œuf mollet mariné</li>
+        <li>Ciboule, nori, narutomaki</li>
+      </ul>
+
+      <nav class="nav-recettes">
+        <a href="butterbeer.html" class="prev">← Butterbeer</a>
+        <a href="biryani.html" class="next">Biryani →</a>
+      </nav>
+      <a href="index.html" class="btn-retour">🏠 Retour à l’accueil</a>
+    </main>
+
+    <footer><p>© 2025 CinéDélices - Tous droits réservés</p></footer>
+    <script>
+      const btn = document.querySelector(".menu-toggle");
+      const nav = document.getElementById("mainnav");
+      btn?.addEventListener("click", () => {
+        const o = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", o ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>
