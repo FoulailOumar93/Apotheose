@@ -1,0 +1,18 @@
+@baseURL=http://localhost:3000
+
+### GET /recipes
+GET {{baseURL}}/recipes
+Content-Type: application/json
+
+### GET /recipes/:id
+GET {{baseURL}}/recipes/1
+Content-Type: application/json
+
+### GET /medias
+GET {{baseURL}}/medias
+Content-Type: : application/json
+
+
+### GET /medias/:id
+GET {{baseURL}}/medias/3
+Content-Type: application/json
