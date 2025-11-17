@@ -1,0 +1,419 @@
+/* ===================================================================
+   CinéDélices — CSS refonte complète
+   =================================================================== */
+
+/* ---------- Variables thème ---------- */
+:root {
+  --brand: #e23d28; /* rouge tomate */
+  --brand-600: #c72b1c;
+  --bg: #ffffff;
+  --text: #1f2937; /* gris foncé */
+  --muted: #6b7280; /* gris moyen */
+  --line: #ececec;
+  --card: #ffffff;
+  --radius: 14px;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Reset basique ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+ul,
+ol {
+  padding-left: 22px;
+}
+
+/* ---------- Base typo ---------- */
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+/* ---------- Liens (plus de violet/souligné) ---------- */
+a,
+a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+  opacity: 0.95;
+}
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* ===================================================================
+   Header
+   =================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 14px 28px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--line);
+}
+header .logo img {
+  height: 40px;
+}
+header h1 {
+  font-size: 1.25rem;
+  color: var(--brand);
+  white-space: nowrap;
+  margin: 0 8px 0 4px;
+}
+
+/* Nav desktop */
+#mainnav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+#mainnav a {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+#mainnav a:hover {
+  background: #f3f4f6;
+}
+
+/* Bouton action */
+header button {
+  margin-left: 0.5rem;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+header button:hover {
+  background: var(--brand-600);
+}
+.menu-toggle {
+  display: none;
+}
+
+/* ===================================================================
+   Bannière accueil
+   =================================================================== */
+.banner {
+  background: linear-gradient(135deg, #f7e26b, var(--brand));
+  color: #fff;
+  text-align: center;
+  padding: 88px 20px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* ===================================================================
+   Barre de recherche
+   =================================================================== */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.search-bar input {
+  width: min(900px, 90%);
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1px solid #d7d7d7;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(226, 61, 40, 0.1);
+}
+
+/* ===================================================================
+   Cartes accueil
+   =================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 30px;
+}
+.card {
+  display: block;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 22px;
+  font-weight: 700;
+  color: #1f2937;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ===================================================================
+   Page Recette
+   =================================================================== */
+.plat-page {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+.plat-page h2 {
+  font-size: 2rem;
+  margin: 6px 0 14px;
+}
+
+/* Image du plat */
+.plat-img {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 10px auto 26px;
+}
+
+/* Bloc méta (œuvre/année/contexte/scène) */
+.meta {
+  list-style: none;
+  padding: 14px 18px;
+  margin: 0 0 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.meta li {
+  margin: 8px 0;
+}
+.meta strong {
+  color: #111;
+}
+
+/* Sous-titres */
+.plat-page h3 {
+  font-size: 1.25rem;
+  margin: 26px 0 10px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 6px;
+}
+
+/* Grille recette : ingrédients + étapes */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: start;
+}
+.recipe-grid ul,
+.recipe-grid ol {
+  margin: 0;
+}
+.recipe-grid li {
+  margin: 6px 0;
+}
+
+/* Navigation entre recettes */
+.nav-recettes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  gap: 12px;
+}
+.nav-recettes a {
+  font-weight: 700;
+  color: var(--brand);
+  padding: 10px 14px;
+  border: 1px solid var(--brand);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+.nav-recettes a:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Bouton retour */
+.btn-retour {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.btn-retour:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ===================================================================
+   Pages : Recettes / Catégories / Contact
+   =================================================================== */
+.page-title {
+  max-width: 1000px;
+  margin: 28px auto 0;
+  padding: 0 20px;
+  font-size: 1.8rem;
+}
+.contact-form {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin-top: 16px;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(226, 61, 40, 0.1);
+}
+.contact-form button {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.contact-form button:hover {
+  background: var(--brand-600);
+}
+
+/* ===================================================================
+   Footer
+   =================================================================== */
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+/* ===================================================================
+   Responsive
+   =================================================================== */
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 1024px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+  #mainnav {
+    display: none;
+  }
+  #mainnav.open {
+    display: flex;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+  }
+  #mainnav a {
+    padding: 8px 10px;
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .plat-page {
+    padding: 0 16px;
+  }
+  .plat-page h2 {
+    font-size: 1.6rem;
+  }
+  .nav-recettes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+.shake {
+  animation: shake 0.4s;
+}
