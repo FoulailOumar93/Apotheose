@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarte aux cerises - CinéDélices</title>
+    <link rel="stylesheet" href="../CSS/styles.css" />
+    <link
+      rel="icon"
+      href="../IMG/cine-delices-favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"
+          ><img
+            src="../IMG/cine-delices-transparent.png"
+            alt="CinéDélices Logo"
+        /></a>
+      </div>
+      <h1>CinéDélices</h1>
+      <button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mainnav"
+        aria-label="Ouvrir le menu"
+      >
+        ☰
+      </button>
+      <nav id="mainnav">
+        <a href="index.html">Accueil</a><a href="#">Recettes</a
+        ><a href="#">Catégories</a><a href="#">Contact</a>
+      </nav>
+      <button>Connexion</button>
+    </header>
+
+    <main
+      class="plat-page"
+      style="max-width: 1000px; margin: 30px auto; padding: 0 16px"
+    >
+      <h2>Tarte aux cerises 🥧</h2>
+      <img
+        src="../IMG/tarte-cerises.jpg"
+        alt="Tarte aux cerises (Twin Peaks)"
+        class="plat-img"
+        style="
+          width: 100%;
+          max-width: 800px;
+          border-radius: 10px;
+          display: block;
+          margin: 16px auto;
+        "
+      />
+
+      <ul class="meta">
+        <li><strong>Œuvre :</strong> Twin Peaks (série TV)</li>
+        <li><strong>Année :</strong> 1990</li>
+        <li>
+          <strong>Contexte :</strong> Au Double R Diner, l’agent Cooper
+          s’extasie sur la cherry pie + café.
+        </li>
+        <li>
+          <strong>Scène culte :</strong> « This must be where pies go when they
+          die » — Cooper.
+        </li>
+      </ul>
+
+      <h3>Histoire & dérivés</h3>
+      <p>
+        Des tartes aux fruits européennes aux icônes des diners US. Dérivés :
+        <strong>apple pie</strong>, <strong>blueberry pie</strong>,
+        <strong>cherry pie</strong> devenue symbole pop-culture.
+      </p>
+
+      <h3>Recette simplifiée</h3>
+      <ul>
+        <li>Pâte brisée</li>
+        <li>Cerises, sucre, fécule, jus de citron</li>
+        <li>Dorure à l’œuf, cuisson jusqu’à doré</li>
+      </ul>
+
+      <nav class="nav-recettes">
+        <a href="biryani.html" class="prev">← Biryani</a>
+        <a href="krusty-burger.html" class="next">Krusty Burger →</a>
+      </nav>
+      <a href="index.html" class="btn-retour">🏠 Retour à l’accueil</a>
+    </main>
+
+    <footer><p>© 2025 CinéDélices - Tous droits réservés</p></footer>
+    <script>
+      const btn = document.querySelector(".menu-toggle");
+      const nav = document.getElementById("mainnav");
+      btn?.addEventListener("click", () => {
+        const o = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", o ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>
