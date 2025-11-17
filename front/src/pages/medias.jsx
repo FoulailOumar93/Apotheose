@@ -1,0 +1,66 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import { Link } from 'react-router-dom';
+//services
+import { api } from '../services/api.service';
+
+const Media = () => {
+  const [medias, setMedia] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchAllMedia = async () => {
+      try {
+        const data = await api.getAllMedias();
+        setMedia(data);
+      } catch (error) {
+        setError('Erreur lors de la récupération des médias');
+        console.error('Erreur lors de la récupération des médias:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchAllMedia();
+  }, []);
+  return (
+    <>
+      <Navbar />
+      <main className="flex-grow">
+        <div className="container px-4 py-8">
+          {loading && (
+            <div className="text-center py-8">
+              <p className="text-orange-dark">Chargement de la recette...</p>
+            </div>
+          )}
+          {error && (
+            <div className="text-center py-8">
+              <p className="text-red-500">{error}</p>
+            </div>
+          )}
+        <h2 className="text-4xl font-bold text-orange-dark mb-6">Liste des oeuvres</h2>
+        {loading && <p>Chargement...</p>}
+        {error && <p className="text-red-500">{error}</p>}
+        {!loading && !error && (
+          <ul className="space-y-4">
+            {medias.map((media) => (
+              <li className="flex flex-row items-center" key={media.id}>
+                {media.title}
+                <Link
+                  to={`/media/${media.id}`}
+                  className="btn text-white bg-orange-dark hover:bg-orange-clear focus:ring-4"
+                >
+                  Voir
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+export default Media;
