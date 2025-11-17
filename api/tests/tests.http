@@ -1,0 +1,173 @@
+@baseURL=http://localhost:3000
+@accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiY2luZWRlbGljZXMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc0MDU4MjEsImV4cCI6MTc1NzQwOTQyMX0.YA4FddXz2MLUvyy2E8CrEsfog_EDgExKsWkqs0qOeAg
+
+
+### GET /recipes
+GET {{baseURL}}/recipes
+Content-Type: application/json
+
+### GET /recipes/:id
+GET {{baseURL}}/recipes/11
+Content-Type: application/json
+
+### DELETE /recipes/:id (admin uniquement)
+DELETE  {{baseURL}}/recipes/11
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### GET /medias
+GET {{baseURL}}/medias
+Content-Type: : application/json
+
+### GET /medias/:id
+GET {{baseURL}}/medias/3
+Content-Type: application/json
+
+### test de login d'un utilisateur existant (attention, celui là est admin)
+POST {{baseURL}}/users/login
+Content-Type: application/json
+
+{
+    "username": "cinedelices",
+    "password": "Gr0sGourmand2025"
+}
+
+### test d'enregistrement d'un nouvel utilisateur (role member par défaut)
+POST {{baseURL}}/users/register
+Content-Type: application/json
+
+{
+    "username": "JEsuis@1test",
+    "email": "gros.TEST@test.com",
+    "password": "gr0s@TEST",
+    "confirm": "gr0s@TEST"
+}
+
+### test de suppression d'un utilisateur (utilisateur connecté ET admin uniquement)
+DELETE {{baseURL}}/users/11
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### test de soumission d'une recette (utilisateur connecté uniquement)
+POST {{baseURL}}/recipes
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "Flammekueche",
+    "instructions": "1 - allumer son four...",
+    "time": 45,
+    "difficulty": 2,
+    "image_url": null,
+    "category": "plat",
+    "ingredients": [
+        {
+            "id": 1,
+            "quantity": 45,
+            "unit":"ml"
+        },
+        {
+            "id": 2,
+            "quantity": 1,
+            "unit":"pcs"
+        }
+        ],
+    "medias": [
+        {"id": 2}
+        ]
+}
+
+
+### test de soumission update de recette 
+PATCH {{baseURL}}/recipes/1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "kirschtorte",
+    "instructions": "1- Eine Schwarzwälder Kirschtorte macht jemanden glücklich!!!",
+    "time": 455,
+    "difficulty": 4,
+    "image_url": null,
+    "category": "dessert",
+    "ingredients": [
+        {
+            "id": 1,
+            "quantity": 50,
+            "unit": "ml"
+        },
+        {
+            "id": 3,
+            "quantity": 2,
+            "unit": "pcs"
+        }],
+        "medias": [
+            {"id": 3 }
+        ]
+}
+
+### test de soumission update d'une recette existante
+PATCH {{baseURL}}/recipes/1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "Quiche aux légumes du jardin",
+    "instructions": "1. Préchauffez le four à 180°C.\n2. Faites revenir les légumes coupés en dés dans une poêle avec un filet d’huile.\n3. Battez les œufs avec la crème, salez et poivrez.\n4. Disposez les légumes sur la pâte brisée, versez le mélange œufs-crème par-dessus.\n5. Enfournez pendant 35 minutes jusqu’à ce que la quiche soit dorée.",
+    "time": 50,
+    "difficulty": 4.5,
+    "image_url": null,
+    "category": "plat",
+    "is_validated": true
+}
+
+
+### test de soumission create DES NOUVEAUX MEDIAS
+POST {{baseURL}}/medias
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{    
+    "title": "La truite peu oxygenée",
+    "description": "Une truite ne s'oxygenant que peu, par gêne simplement",
+    "category": "film"
+}
+
+### delete
+DELETE {{baseURL}}/medias/3
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### update
+PATCH {{baseURL}}/medias/1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "title": "Aux Nucléairess"
+}
+
+
+### test de soumission create des nouveaux INGREDIENTS
+POST {{baseURL}}/ingredients
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "name":"Oignon Rouge",
+    "culinary_profile": "viande"
+}
+
+### delete 
+DELETE {{baseURL}}/ingredients/19
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+### update 
+PATCH {{baseURL}}/ingredients/3
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "name":"gettecour"
+}
