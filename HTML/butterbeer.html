@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Butterbeer - CinéDélices</title>
+  <link rel="stylesheet" href="../CSS/styles.css"/>
+  <link rel="icon" href="../IMG/cine-delices-favicon.ico" type="image/x-icon"/>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="../IMG/cine-delices-transparent.png" alt="CinéDélices Logo"/></a>
+    </div>
+    <h1>CinéDélices</h1>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Ouvrir le menu">☰</button>
+    <nav id="mainnav">
+      <a href="index.html">Accueil</a><a href="#">Recettes</a><a href="#">Catégories</a><a href="#">Contact</a>
+    </nav>
+    <button>Connexion</button>
+  </header>
+
+  <main class="plat-page" style="max-width:1000px;margin:30px auto;padding:0 16px;">
+    <h2>Butterbeer 🍺</h2>
+    <img src="../IMG/butterbeer.jpg" alt="Butterbeer Harry Potter" class="plat-img" style="width:100%;max-width:800px;border-radius:10px;display:block;margin:16px auto;"/>
+
+    <ul class="meta">
+      <li><strong>Œuvre :</strong> Harry Potter (films)</li>
+      <li><strong>Année :</strong> 2004 (Le Prisonnier d’Azkaban)</li>
+      <li><strong>Contexte :</strong> Boisson réconfortante servie aux Trois Balais, à Pré-au-Lard.</li>
+      <li><strong>Scène culte :</strong> Première sortie à Pré-au-Lard : la butterbeer s’impose entre amis.</li>
+    </ul>
+
+    <h3>Histoire & dérivés</h3>
+    <p>Boisson fictive inspirée d’anciennes bières anglaises « au beurre ». 
+      Aujourd’hui populaire en version sans alcool (cream soda + caramel) dans les parcs et recettes maison.
+    </p>
+
+    <h3>Recette simplifiée</h3>
+    <ul>
+      <li>Cream soda très froid</li><li>Caramel/beurre salé</li><li>Extrait de vanille</li><li>Crème fouettée en topping</li>
+    </ul>
+
+    <nav class="nav-recettes">
+      <a href="krusty-burger.html" class="prev">← Krusty Burger</a>
+      <a href="ramen.html" class="next">Ramen Ichiraku →</a>
+    </nav>
+    <a href="index.html" class="btn-retour">🏠 Retour à l’accueil</a>
+  </main>
+
+  <footer><p>© 2025 CinéDélices - Tous droits réservés</p></footer>
+  <script>
+    const btn=document.querySelector('.menu-toggle');const nav=document.getElementById('mainnav');
+    btn?.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+  </script>
+</body>
+</html>
