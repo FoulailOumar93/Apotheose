@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default; 
+};
+
+@theme {
+  /* Color */
+  --color-orange-dark: #E8650A;
+  --color-orange-clear: #FFC854;
+  --color-yellow-clear: #FFE69D;
+  --color-beige: #FFFBEF;
+}
