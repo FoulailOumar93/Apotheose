@@ -1,0 +1,43 @@
+{
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.12"
+  },
+  "name": "projet-cinedelices",
+  "version": "1.0.0",
+  "description": "un projet DWWM par Laure-Hélène, Florian K., Johann, Oumar",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "dependencies": {
+    "browserslist": "^4.25.4",
+    "caniuse-lite": "^1.0.30001739",
+    "normalize-range": "^0.1.2",
+    "fraction.js": "^4.3.7",
+    "postcss-value-parser": "^4.2.0",
+    "picocolors": "^1.1.1",
+    "electron-to-chromium": "^1.5.213",
+    "node-releases": "^2.0.19",
+    "update-browserslist-db": "^1.1.3",
+    "nanoid": "^3.3.11",
+    "source-map-js": "^1.2.1",
+    "escalade": "^3.2.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "front": "cd front && npm run dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/O-clock-Barcelone/projet-cinedelices.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/O-clock-Barcelone/projet-cinedelices/issues"
+  },
+  "homepage": "https://github.com/O-clock-Barcelone/projet-cinedelices#readme"
+}

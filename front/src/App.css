@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Fredoka:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+@plugin "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+@theme {
+  /* Color */
+  --color-orange-dark: #E8650A;
+  --color-orange-clear: #FFC854;
+  --color-yellow-clear: #FFE69D;
+  --color-beige: #FFFBEF;
+  /* Font */
+  --font-display: 'Baloo 2', sans-serif;
+}
